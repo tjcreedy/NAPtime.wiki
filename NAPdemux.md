@@ -104,11 +104,11 @@ Note how we shortened `--errortolerance` to just `-e`. Any perl options can be s
    3. The cutadapt commands are concatenated together and cutadapt is run twice, on each read file
    4. If scrounge is on, the untagged files are read in and deleted
    5. For each sample in the demux table:
-      1. The demultiplexed files are read in and deleted
-      2. The read headers of each are checked to find shared names (i.e. pairs)
-      3. Files that are paired are written out to two files
-      4. If scrounge is not on remaining singletons are written out to two files
-      5. If scrounge is on, the names of singletons are searched in the untagged file, any matches both are written out, any remaining singletons are written out to files.
+       1. The demultiplexed files are read in and deleted
+       2. The read headers of each are checked to find shared names (i.e. pairs)
+       3. Files that are paired are written out to two files
+       4. If scrounge is not on remaining singletons are written out to two files
+       5. If scrounge is on, the names of singletons are searched in the untagged file, any matches both are written out, any remaining singletons are written out to files.
    6. If scrounge is on, any remaining singletons are written out to files.
 4. The log is written out.
 
