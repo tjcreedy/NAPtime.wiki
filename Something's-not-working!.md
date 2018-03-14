@@ -14,6 +14,8 @@ You are free to get in touch if something seems not to be working and we can fig
 * Any log or statistics files that have been output (not sequence data)
 * A copy of all messages printed to the terminal during the run, including the error messages. If you did not get any messages, run again using `-verbose`. If you can't or don't want to copy-and-paste, run again with `| tee <file.txt>` replacing `<file.txt>` with any name. Anything printed to the terminal will also be saved to that file.
 
+If I don't think you've sent me sufficient information, I reserve the right to reply solely with a link to this page.
+
 # Error or Warning messages
 
 The scripts are written to catch many types of issues with your data. If you receive a `Warning:` message, something might be wrong, but generally the script will keep going. It is up to you to decide if the warning is relevant, although I'm happy to provide advice.
