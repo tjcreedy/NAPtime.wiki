@@ -27,7 +27,6 @@ Methodological disconnect: a lazy user might simply run these scripts without ta
 This documentation assumes a working knowledge of the linux command line, and some prior understanding of DNA sequencing and bioinformatics. Nonetheless, there is a glossary at the end where you will find explanations for any bolded terms.
 
 First we will make sure that you can access the scripts, and then go through each script in detail.
-These scripts were written by Thomas J. Creedy, thomas@tjcreedy.co.uk. Feel free to contact me for bug reporting and feature suggestions. 
 
 # Accessing the scripts on the NHM servers
 
