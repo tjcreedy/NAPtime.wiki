@@ -1,7 +1,7 @@
 # Introduction
 This wiki provides the documentation for the NAPtime set of perl scripts. You might want to follow one of these links, or continue reading for some general information
 
-NAPdemux
+[[NAPdemux|NAPdemux]]
 
 NAPmerge
 
