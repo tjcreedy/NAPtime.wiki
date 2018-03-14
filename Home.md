@@ -9,7 +9,7 @@ NAPselect
 
 NAPcluster
 
-Something not working?
+[[Something not working?|Something's not working!]]
 
 
 # Background
