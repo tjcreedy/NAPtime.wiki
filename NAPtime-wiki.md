@@ -2,10 +2,15 @@
 This wiki provides the documentation for the NAPtime set of perl scripts. You might want to follow one of these links, or continue reading for some general information
 
 NAPdemux
+
 NAPmerge
+
 NAPselect
+
 NAPcluster
+
 Something not working?
+
 
 # Background
 The NGS Amplicon Pipeline (NAP) is a set of four perl scripts that aim to be all you need to go from raw NGS bulk amplicon sequencing data to clean sequences for genetic, phylogenetic or ecological analysis. It works for both NGS barcoding and metabarcoding. The three fundamental aims of this pipeline are as follows:
@@ -27,12 +32,21 @@ These scripts were written by Thomas J. Creedy, thomas@tjcreedy.co.uk. Feel free
 # Accessing the scripts on the NHM servers
 
 The four NAP scripts can be found in the directory /dd/vls/ (Volger Lab Scripts) on all three of the NHM servers. This is a repository of the scripts I have written for the lab. Currently only I have write permissions in this folder but if you have a script you want to add let me know. The default way of accessing a custom script like this would be to type on the commandline:
+
 `$ perl /dd/vls/NAPdemux <opts> <files>...`
+
 However, if you want to save some time and typing, the three NAP* scripts have been set to executable. You can add the /dd/vls/ directory to your linux PATH, which is a list of directories that linux searches for the program you give on the command line. To do this, carry out the following two commands
+
 `$ cd /dd/vls/`
+
 `$ ./AddWDtoPATH`
+
 `$ source ~/.bashrc`
+
 This runs a simple bash script that adds the directory you are currently in to your PATH variable. It should work straight away, you can test this by returning to your home directory and running one of the scripts:
-$ cd ~
-$ NAPdemux
+
+`$ cd ~`
+
+`$ NAPdemux`
+
 If this gives you an error about not having any files, then it’s worked and you’re successfully calling the script. If it gives you a “command not found” error, try restarting your session
