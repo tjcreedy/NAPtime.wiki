@@ -1,11 +1,11 @@
 ### Skip to:
-[Introduction](#Introduction)
+[Introduction](#introduction)
 
-[Selection algorithm](#Selection-algorithm)
+[Selection algorithm](#selection-algorithm)
 
-[Usage](#How-to-use-NAPdemux)
+[Usage](#how-to-use-napselect)
 
-[How it works](#How-it-works-(external-functions-**bolded**))
+[How it works](#how-it-works-external-functions-bolded)
 
 Output details (to do)
 
