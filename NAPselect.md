@@ -5,7 +5,7 @@
 
 [Usage](#how-to-use-napselect)
 
-[How it works](#how-it-works-external-functions-bolded)
+[How it works](#how-it-works-external-functions-boldedout-of-date)
 
 Output details (to do)
 
