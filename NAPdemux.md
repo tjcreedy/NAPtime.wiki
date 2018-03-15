@@ -1,15 +1,28 @@
+### Skip to:
+[Introduction](#Introduction)
+
+[Structuring tables](#Demultiplexing-and-conversion-tables)
+
+[Usage](#How-to-use-NAPdemux)
+
+[How it works](#How-it-works-(external-functions-**bolded**))
+
+Output details (to do)
+
 # Introduction
 NAPdemux demultiplexes many illumina sequencing paired-end read files in batch by acting as a wrapper for the excellent cutadapt program. This is designed to work as the second step in a dual-indexing pipeline, where the sequencing provider has already demultiplexed the original sequence output file and has provided up to 96x2 files identifiable by well number.
 
 The primary input to the script is a set of pairs of fastq files. The files can be given in any order at the end of the command, and the script will automatically detect pairs based on file names. The names must contain _R1 or _R2 for forward and reverse reads, and note that anything after this will be lost, so it is suggested this part of the name is last before the file extension (standard for Illumina files).
 
-The script also requires one or more tab or comma delimited tables that specify the tag sequence(s) used in multiplexing each well. The table(s) must contain at least three columns: the sample names that will be used for output files, and the corresponding forward and reverse barcode sequences. If the sample name does not contain a well identifier, then a further column should specify this. The script assumes that the first column contains sample names, the second column the forward tag sequence and the third column the reverse tag sequence. Alternative layouts can be specified. Multiple tables (e.g. from different projects) can be read in, these will be read independently but the formatting must be consistent.
-
-If the sequences have returned from the sequencing provider without well numbers, a further table is required to convert the file names into well numbers to match with the demux tables described above. This must be comma or tab delimited, with the first column containing the name of the file up to but not including _R1 or _R2, and the second column giving well number.
+The script also requires one or more tab or comma delimited tables that specify the tag sequence(s) used in multiplexing each well. If the sequences have returned from the sequencing provider without well numbers, a further table is required to convert the file names into well numbers to match with the demux tables described above. This must be comma or tab delimited, with the first column containing the name of the file up to but not including _R1 or _R2, and the second column giving well number.
 
 Untagged reads, for example gDNA libraries, will usually be output as unidentified reads for the given input file. This file can be automatically renamed by including the sample in the the barcodes table with blank sequence fields.
 
 The script can optionally perform further processing on reads after demultiplexing using the --pairs option. By default, output read files will be returned without any checking for mate pairs, so there are likely to be singleton reads and uneven files that will not be accepted by read mergers. The "strict" parameter checks file pairs for mate pairs and moves any singletons to a separate file, leaving matched pairs files suitable for read merging. The "scrounge" parameter does the same, but then searches the untagged sequences for the mate pairs of the singletons to try and find more mate pairs. Be warned that this may recover poor quality or even mismatched reads. Because of this, the scrounge parameter must be specified as either “scrounge-merge”, where paired scrounged reads are included with all other paired reads, or “scrounge-separate”, where paired scrounged reads will be output as a separate pair of files.
+
+# Demultiplexing and conversion tables
+
+The dumultiplexing table(s) must contain at least three columns: the sample names that will be used for output files, and the corresponding forward and reverse barcode sequences. If the sample name does not contain a well identifier, then a further column should specify this. The script assumes that the first column contains sample names, the second column the forward tag sequence and the third column the reverse tag sequence. Alternative layouts can be specified. Multiple tables (e.g. from different projects) can be read in, these will be read independently but the formatting must be consistent.
 
 For example, you may have sequenced two amplicon libraries, each of which contained two different samples multiplexed together. Your demux table might look like this:
 
