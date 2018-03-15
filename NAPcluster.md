@@ -1,9 +1,9 @@
 ### Skip to:
-[Introduction](#Introduction)
+[Introduction](#introduction)
 
-[Usage](#How-to-use-NAPcluster)
+[Usage](#how-to-use-napcluster)
 
-[How it works](#How-it-works-(external-functions-**bolded**)(OUT-OF-DATE))
+[How it works](#how-it-works-(external-functions-**bolded**)(out-of-date))
 
 Output details (to do)
 
