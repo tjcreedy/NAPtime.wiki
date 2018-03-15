@@ -30,7 +30,7 @@ These will usually be longer and more technical than the above problems. If the 
 ## External program call errors
 These happen when an external program called by one of the NAP scripts doesn't like the command it's been sent. These will often be longer errors and mention a different program apart from Perl or one of the NAPtime scripts. Always let me know if you see something like this. Again, the scripts generally aren't able to cope with this but might run anyway, producing nonsense data.
 
-# Script hanging or stopping without any messages
+## Script hanging or stopping without any messages
 If a NAPtime script hangs or stops seemingly randomly, without outputting data or log files, first double check that you didn't accidentally press Ctrl+C, and then check that
 * You are running the script with `-verbose` or just `-v` so that you see all messages
 * The hard drive(s) containing your input and output files is not full (use the command `df -h`)
@@ -39,5 +39,5 @@ If a NAPtime script hangs or stops seemingly randomly, without outputting data o
 
 If none of these is the issue, feel free to get in touch 
 
-# Strangely-formatted log files and/or output data issues
+## Strangely-formatted log files and/or output data issues
 Get in touch, making sure to send me the log files. If data seems wrong, please send me a reasonably-sized example of your output data. You can take the first 100 lines of a file by using the command `head -100 file > newfile`
