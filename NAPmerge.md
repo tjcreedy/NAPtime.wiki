@@ -1,10 +1,10 @@
 ### Skip to:
 
-[Introduction](#Introduction)
+[Introduction](#introduction)
 
-[Usage](#How-to-use-NAPmerge)
+[Usage](#how-to-use-napmerge)
 
-[How it works](#How-it-works-(external-functions-**bolded**))
+[How it works](#how-it-works-external-functions-bolded)
 
 Output details (to do)
 
