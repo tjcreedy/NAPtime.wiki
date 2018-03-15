@@ -13,7 +13,7 @@ This wiki provides the documentation for the NAPtime set of perl scripts. You mi
 
 ### Skip to:
 
-[Background](#Background)
+[Background](#background)
 
 [Accessing the NAPtime scripts](#accessing-the-scripts-on-the-nhm-servers)
 
