@@ -3,14 +3,21 @@ This wiki provides the documentation for the NAPtime set of perl scripts. You mi
 
 [[NAPdemux|NAPdemux]]
 
-NAPmerge
+[[NAPmerge|NAPmerge]]
 
-NAPselect
+[[NAPselect|NAPselect]]
 
-NAPcluster
+[[NAPcluster|NAPcluster]]
 
 [[Something not working?|Something's not working!]]
 
+### Skip to:
+
+[Background](#Background)
+
+[Accessing the NAPtime scripts](#Accessing-the-scripts-on-the-NHM-servers)
+
+[Which script should I use?](#Pipelines)
 
 # Background
 The NGS Amplicon Pipeline (NAP) is a set of four perl scripts that aim to be all you need to go from raw NGS bulk amplicon sequencing data to clean sequences for genetic, phylogenetic or ecological analysis. It works for both NGS barcoding and metabarcoding. The three fundamental aims of this pipeline are as follows:
@@ -47,3 +54,33 @@ This runs a simple bash script that adds the directory you are currently in to y
 `$ NAPdemux`
 
 If this gives you an error about not having any files, then it’s worked and you’re successfully calling the script. If it gives you a “command not found” error, try restarting your session
+
+# Pipelines
+
+Each of the four scripts is for a specific purpose. If you're unsure which scripts to use, or in which order, follow these steps:
+
+1. Are your sequence files direct from the sequencing facility?
+   * **Yes** Go to 3.
+   * **No** Go to 2.
+   * **Not sure** Ask whoever gave you the files and come back.
+2. Have the files been demultiplexed by someone else?
+   * **Yes** Go to 5. 
+   * **No** Go to 3.
+   * **Not sure** Ask whoever gave you the files and come back.
+3. Were the samples amplified using indexed primers, and/or was anyone else also sequencing amplicons on the run?
+   * **Yes** Go to 4.
+   * **No** Go to 5.
+   * **Not sure** Ask whoever gave you the files/primers and come back.
+4. Do the sequence files have well numbers in the file names?
+   * **Yes** You need to use [NAPdemux], then go to 5.
+   * **No** You need to use [NAPdemux] with a conversion table, then go to 5.
+   * **Not sure** Wells start with a letter A-H and are followed by a number 1-12 or 01-12, e.g. A4, B07, H11
+5. You now have sequencing reads for samples alone. You should trim primers, merge read pairs, and filter using [NAPmerge], then go to 6.
+6. Did your original samples contain one individual for which you need to recover a single ('barcode') sequence?
+   * **Yes** You need to use [NAPselect] if you haven't already, then go to 7.
+   * **No** Go to 7.
+   * **Not sure** You should probably know what your project aims are. Go do some reading and come back.
+7. Did your original samples contain mixtures of multiple individuals, for which you want to recover OTUs? OR do you want to recover secondary OTUs from single individuals?
+   * **Yes** You need to use [NAPcluster].
+   * **No** Well, I'm not sure I can help. If you're certain what your aims are but the scripts don't seem to help, feel free to get in touch to see if I can help
+   * **Not sure** You should probably know what your project aims are. Go do some reading and come back.
