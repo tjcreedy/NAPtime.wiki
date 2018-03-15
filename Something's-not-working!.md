@@ -1,4 +1,4 @@
-These scripts are still in development and problems are not at all unlikely. You might think that something has not working right if any of the following happens. See the headings below for more information
+These scripts are still in development and problems are not at all unlikely. You might think that something has not worked right if any of the following happens. See the headings below for more information
 
 * Any sort of Error or Warning message appears
 * The script seems to hang or stop without any sort of message (if `-verbose` is on)
