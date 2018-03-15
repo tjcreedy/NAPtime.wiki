@@ -14,19 +14,17 @@ NAPcluster
 
 # Background
 The NGS Amplicon Pipeline (NAP) is a set of four perl scripts that aim to be all you need to go from raw NGS bulk amplicon sequencing data to clean sequences for genetic, phylogenetic or ecological analysis. It works for both NGS barcoding and metabarcoding. The three fundamental aims of this pipeline are as follows:
-Time saving: no more running program after program, or running a program over and over again for different files
-Detailed reporting: provides you with plenty of information about your data and how programs have worked
-Parameter exploration: find out the effect of varying parameters on the outcome of your data processing, with a level of detail that would be impossible without automation.
+* Time saving: no more running program after program, or running a program over and over again for different files
+* Detailed reporting: provides you with plenty of information about your data and how programs have worked
+* Parameter exploration: find out the effect of varying parameters on the outcome of your data processing, with a level of detail that would be impossible without automation.
 
 Rather than reinventing the wheel, the scripts generally work by wrapping various existing bioinformatics programs for certain tasks, although all of the scripts involve varying amounts of further custom processing of files.
 
 While the pipeline saves time and facilitates excellent statistic collection, it comes with two main downsides:
-Loss of flexibility: while there are lots of options in the scripts, generally these simply modify a process. Currently the actual programs used for different bioinformatics tasks are fixed, and you can’t simply swap in a different program, for example a different method of primer trimming (that said, you can always ask me nicely to write an alternative program in, or learn perl and do it yourself!)
-Methodological disconnect: a lazy user might simply run these scripts without taking the time to understand what they are doing. This is strongly discouraged, and the purpose of this documentation is to provide no excuse for not knowing the internal workings of the pipeline
+* Loss of flexibility: while there are lots of options in the scripts, generally these simply modify a process. Currently the actual programs used for different bioinformatics tasks are fixed, and you can’t simply swap in a different program, for example a different method of primer trimming (that said, you can always ask me nicely to write an alternative program in, or learn perl and do it yourself!)
+* Methodological disconnect: a lazy user might simply run these scripts without taking the time to understand what they are doing. This is strongly discouraged, and the purpose of this documentation is to provide no excuse for not knowing the internal workings of the pipeline
 
-This documentation assumes a working knowledge of the linux command line, and some prior understanding of DNA sequencing and bioinformatics. Nonetheless, there is a glossary at the end where you will find explanations for any bolded terms.
-
-First we will make sure that you can access the scripts, and then go through each script in detail.
+This documentation assumes a working knowledge of the linux command line, and some prior understanding of DNA sequencing and bioinformatics. Nonetheless, it aims to try to explain things more than the average documentation, under the assumption that you may be relatively new to using these tools.
 
 # Accessing the scripts on the NHM servers
 
