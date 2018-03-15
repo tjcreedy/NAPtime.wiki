@@ -15,9 +15,9 @@ This wiki provides the documentation for the NAPtime set of perl scripts. You mi
 
 [Background](#Background)
 
-[Accessing the NAPtime scripts](#Accessing-the-scripts-on-the-NHM-servers)
+[Accessing the NAPtime scripts](#accessing-the-scripts-on-the-nhm-servers)
 
-[Which script should I use?](#Pipelines)
+[Which script should I use?](#pipelines)
 
 # Background
 The NGS Amplicon Pipeline (NAP) is a set of four perl scripts that aim to be all you need to go from raw NGS bulk amplicon sequencing data to clean sequences for genetic, phylogenetic or ecological analysis. It works for both NGS barcoding and metabarcoding. The three fundamental aims of this pipeline are as follows:
