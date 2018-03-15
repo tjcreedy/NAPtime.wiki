@@ -3,7 +3,7 @@
 
 [Usage](#how-to-use-napcluster)
 
-[How it works](#how-it-works-(external-functions-**bolded**)(out-of-date))
+[How it works](#how-it-works-external-functions-boldedout-of-date)
 
 Output details (to do)
 
