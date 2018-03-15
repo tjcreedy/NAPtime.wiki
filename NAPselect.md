@@ -1,7 +1,7 @@
 ### Skip to:
 [Introduction](#Introduction)
 
-[Structuring tables](#Demultiplexing-and-conversion-tables)
+[Selection algorithm](#Selection-algorithm)
 
 [Usage](#How-to-use-NAPdemux)
 
