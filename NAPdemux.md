@@ -1,11 +1,11 @@
 ### Skip to:
-[Introduction](#Introduction)
+[Introduction](#introduction)
 
-[Structuring tables](#Demultiplexing-and-conversion-tables)
+[Structuring tables](#demultiplexing-and-conversion-tables)
 
-[Usage](#How-to-use-NAPdemux)
+[Usage](#how-to-use-napdemux)
 
-[How it works](#How-it-works-(external-functions-**bolded**))
+[How it works](#how-it-works-external-functions-bolded)
 
 Output details (to do)
 
