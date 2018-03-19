@@ -23,9 +23,15 @@ See below for the parameters that are required as inputs to pass to these method
 
 The primary input to the script is a set of pairs of fastq files. The files can be given in any order at the end of the command, and the script will automatically detect pairs based on file names. The names must contain _R1 or _R2 for forward and reverse reads, and note that anything after this will be lost, so it is suggested this part of the name is last before the file extension (standard for Illumina files).
 
+## Primer trimming
+
 Primer trimming can be performed by either specifying a number of bases to trim from the start of the forward and reverse reads (i.e. the forward and reverse primer lengths) or by specifying a primer sequence to search for and remove if matched. Trimming by number of bases is near-guaranteed to remove all primer sequences unless indices have been improperly removed, but runs the risk of over-trimming and losing target sequence. Trimming by primer sequence is guaranteed to retain all of the target sequence, but is liable to miss primers where reads are low-quality and have multiple insertions, ambiguities or deletions. For this reason it's recommended to discard any reads where one or both of the pair have not successfully had primers removed. I suspect that these reads would probably get discarded by PEAR or fastq_filter anyway. Primer sequences can be trimmed by either supplying the primer sequences to the commandline or by passing the path to a file with the forward primer on the first line and the reverse primer on the second. An example file for the 418bp CO1 region Ill_B_F -> Fol_degen_rev can be found in `db/primers/`.
 
 NAPmerge cannot currently handle multiple primer pairs in a single run, unless they happen to have exactly the same lengths. To demultiplex based on primer, use NAPdemux supplying the primer as the index (or the index+primer if not already demultiplexed), then run NAPmerge with primer lengths of 0.
+
+Note that primer trimming settings apply to the entire dataset and will be applied to all files before any parameter iteration.
+
+## Run modes and iteration
 
 The script has two modes of running. The default, `--mode run`, applies the parameters supplied to the arguments to every file pair supplied, writing a single fasta per file pair and a log table with one line per file pair. The reads in each fasta also contain the file/sample name, so they can be immediately piped into NAPfinal.
     
@@ -35,11 +41,18 @@ The alternative mode, `--mode eval`, iterates through all combinations of the pa
 
 Parameter ranges are specified in the form `<start>-<end>,<step>`, e.g. `0-6,2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24,8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
 
+## ITSx filtering
+
 If a path to HMMs is supplied, ITSx filtering will take place after all other steps. By default, ITSx filters for the ITS2 region for all taxa, but these options can be changed. While ITSx can in theory separate multiple regions, currently this implementation in NAPmerge can only extract one at a time. Taxon specification is passed directly through to ITSx without being checked, and must follow the specifications in the [ITSx documentation](http://microbiology.se/publ/itsx_users_guide.pdf).
-   
+
+Note that ITSx is run at the end of read merging and conversion to fasta for each read pair. The ITSx parameters are not currently able to be iterated over, but it will be applied to every iteration. For large datasets and/or large parameter ranges, be aware that this may take a considerable amount of time.
+
+## Notes
+
 Note that the output directory supplied will have several temporary directories created within it to hold intermediate files. In large `--mode eval` runs these may get quite large, as the intermediate files are currently not deleted until the end of the script.
 
 # Recent changes
+
 * Fully implemented ITSx
 * Removed fastx_trimmer and implemented cutadapt for more flexible primer trimming
 
