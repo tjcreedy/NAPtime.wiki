@@ -91,9 +91,9 @@ Evaluation mode
 |`--help`|Switch|Prints the help and exits|
 
 *Note: for trimming, one of the following is required:
-1 `--forwardprimerl` and `--reverseprimerl`
-2 `--Fprimersequence` and `--Rprimersequence`
-3 `--Primersfile`
+1. `--forwardprimerl` and `--reverseprimerl`
+2. `--Fprimersequence` and `--Rprimersequence`
+3. `--Primersfile`
 The option `--stricttrim` is only relevant to options 2 and 3.
 
 # How it works (external functions **bolded**)
