@@ -19,6 +19,7 @@ Currently, the programs it wraps are as follows:
 * PEAR, for read merging
 * usearch70 fastq_filter, for quality control
 * ITSx (optional), for fungal read identification
+
 See below for the parameters that are required as inputs to pass to these methods.
 
 The primary input to the script is a set of pairs of fastq files. The files can be given in any order at the end of the command, and the script will automatically detect pairs based on file names. The names must contain _R1 or _R2 for forward and reverse reads, and note that anything after this will be lost, so it is suggested this part of the name is last before the file extension (standard for Illumina files).
@@ -94,6 +95,7 @@ Evaluation mode
 1. `--forwardprimerl` and `--reverseprimerl`
 2. `--Fprimersequence` and `--Rprimersequence`
 3. `--Primersfile`
+
 The option `--stricttrim` is only relevant to options 2 and 3.
 
 # How it works (external functions **bolded**)
