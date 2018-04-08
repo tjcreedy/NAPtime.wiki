@@ -59,11 +59,11 @@ Barcode selection, view statistics for a single file
 
 Barcode selection, batch
 
-`$ NAPselect -out <dir> -blasttarget <Taxon> -mode batch [-minl <n> -nest -mins <n> ] [ -bootstraps <n> -pvalue <n> -threshold_pvalue <n> -blasthits <n> -blastthreshold <n> -id <n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
+`$ NAPselect -out <dir> -blasttarget <Taxon> -mode batch --seqlength <n> --length_var <n> [-nest -mins <n> ] [ -bootstraps <n> -pvalue <n> -threshold_pvalue <n> -blasthits <n> -blastthreshold <n> -id <n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
 
 Barcode selection, parameter exploration
 
-`$ NAPselect -out <dir> -mode eval [-minl <n-n,n> -nest -mins <n> ] [ -bootstraps <n-n,n> -pvalue <n-n,n> -threshold_pvalue <n-n,n> -blasthits <n-n,n> blastthreshold <n-n,n> blasttarget <Taxon> -id <n-n,n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
+`$ NAPselect -out <dir> -mode eval -nest --seqlength <n> --length_var <n-n,n> [-mins <n> ] [ -bootstraps <n-n,n> -pvalue <n-n,n> -threshold_pvalue <n-n,n> -blasthits <n-n,n> blastthreshold <n-n,n> blasttarget <Taxon> -id <n-n,n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
 
 |Argument|Requirement|Description|
 |---|---|---|
@@ -73,7 +73,8 @@ Barcode selection, parameter exploration
 |`--threads`|Optional, default `1`|The number of CPU threads to run on. For mode stat, this will only be applied to running blast, for the other two modes, each iteration or file will be run on a separate thread as available|
 |`--verbose`|Switch|Prints progress reports to the terminal|
 |`--help`|Switch|Prints help and exits|
-|`--minlength`|Required, can be range|Minimum sequence length to be included in grouping.|
+|`--seqlength`|Required|Expected length of sequences|
+|`--length_var`|Required,can be range|Allowable percentage length variation around seqlength to be allowed in grouping|
 |`--nest`|Switch|If nesting is used, sequences will be included in a group if they are identical subsets of other group members. If nesting is not used, sequences must be exactly identical over their entire length to be included in the same group.|
 |`--minsize`|Default `2`, can be range|The minimum group size (number of sequences) for a group to be kept for further processing|
 |`--bootstraps`|Default `10000`, can be range|The number of times to carry out random reshuffling of sequences into groups to find the probability of the largest group size occurring by chance|
