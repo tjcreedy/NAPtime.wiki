@@ -30,7 +30,7 @@ Where a parameter is not numeric, the range can be specified as a comma-separate
 
 Clustering, batch
 
-`$ NAPcluster -out <dir> -mode batch -seql <n> [-mins <n> _-l <0.n> -clus <opt> -cpv <n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
+`$ NAPcluster -out <dir> -mode batch -seql <n> [-mins <n> -l <0.n> -clus <opt> -cpv <n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
 
 Clustering, parameter exploration
 
