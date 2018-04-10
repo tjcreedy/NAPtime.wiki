@@ -47,7 +47,7 @@ Clustering, parameter exploration
 |`--length_var`|Default `1`, can be range|Percent variation around the sequence length to allow reads through for further processing|
 |`--minsize`|Default `2`, can be range|The minimum group size (number of sequences) for a group to be kept for further processing|
 |`--cluster_method`|Default `usearch`, can be range|One of `usearch`, `swarm` or `swarm,usearch` (eval mode only)|
-|`--usearch_version`|Default `80`, can be range|One of `70`, `80`, `92` or `100` or a comma-separated set of these (eval mode only)|
+|`--usearch_version`|Default `80`, can be range|One of `70`, `80` or `92` or a comma-separated set of these (eval mode only)|
 |`--cpv`|Default `3`, can be range|The Cluster Parameter Value, the percentage dissimilarity between sequences for clustering. When using usearch, this value will be passed directly to the cluster_otus function. Swarm requires the number of differences rather than proportional dissimilarity, so this value is calculated (cpv/100)*seqlength then passed to swarm.|
 |`--denoise`|Default `yes`, can be range|Whether or not to denoise before clustering. Can be `yes`, `no` or `both` (eval mode only)|
 |`--filter_chimeras`|Default `no`, can be range|Whether or not to run uchime before clustering. It is strongly recommended to do so when using swarm as a cluster method. Can be `yes`, `no` or (mode eval only) `both` or `swarm` - in the latter case, chimera filtering will only take place with swarm iterations|
