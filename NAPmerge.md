@@ -15,7 +15,7 @@ Output details (to do)
 This script wraps the basic paired-end amplicon processing programs to efficiently trim, merge and filter batches of amplicons, outputting fastas that include the sample name in the read headers for downstream processing (e.g. clustering).
 
 Currently, the programs it wraps are as follows:
-* cutadapt, for primer trimming
+* cutadapt, for primer trimming and removal of 0-length sequences
 * PEAR, for read merging
 * usearch70 fastq_filter, for quality control
 * ITSx (optional), for fungal read identification
@@ -31,6 +31,8 @@ Primer trimming can be performed by either specifying a number of bases to trim 
 NAPmerge cannot currently handle multiple primer pairs in a single run, unless they happen to have exactly the same lengths. To demultiplex based on primer, use NAPdemux supplying the primer as the index (or the index+primer if not already demultiplexed), then run NAPmerge with primer lengths of 0.
 
 Note that primer trimming settings apply to the entire dataset and will be applied to all files before any parameter iteration.
+
+As part of primer trimming, any read pairs where one or both reads have a length of 0 will be removed. This is not optional, as PEAR will fail if there are any missing sequences. 
 
 ## Run modes and iteration
 
