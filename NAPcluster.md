@@ -23,8 +23,8 @@ Like other scripts, NAPcluster has two modes. The first,`--mode batch`, applies 
 
 Parameters accepted are listed in the table below the usage section.
 
-Parameter ranges are specified in the form `<start>-<end>,<step>`, e.g. `0-6,2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24,8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
-Where a parameter is not numeric, the range can be specified as a comma-separated list.
+Parameter ranges are specified in the form `<start>-<end>/<step>`, e.g. `0-6/2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24/8` will evaluate to `6,14/22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
+Where a parameter is not numeric, or a list that is not consecutive and stepped is desired, the range can be specified as a comma-separated list, e.g. `1,2,5,10` or `swarm,usearch`
 
 # How to use NAPcluster
 
@@ -34,7 +34,7 @@ Clustering, batch
 
 Clustering, parameter exploration
 
-`$ NAPcluster -out <dir> -m eval -seql <n> [-mins <n-n,n> -length_var <0.n-0.n,0.n> -clus <opt,opt> -cpv <n-n,n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
+`$ NAPcluster -out <dir> -m eval -seql <n> [-mins <n-n,n> -length_var <0.n-0.n,0.n> -clus <opt,opt> -cpv <n-n/n>] [-t <n>] [-v] <input1.fa> <input2.fa> [<inputn.fa>]`
 
 |Argument|Requirement|Description|
 |---|---|---|
