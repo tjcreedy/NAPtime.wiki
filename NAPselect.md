@@ -84,6 +84,7 @@ Barcode selection, parameter exploration
 |`--blasthits`|Default `100`, can be range|The number of BLAST hits to check for the BLAST target.|
 |`--blastthreshold`|Default `0.2`, can be range|The proportion of BLAST hits that must be the selected taxon for the group to be selected as the barcode.|
 |`--identitypc`|Default `0.99`, can be range|The percent identity (0-1) at which to pool groups|
+|`--blastpath`|Default varies by machine|A path to a blast database, if you wish to use a different one to that hardcoded in the script. Note that the database must have genbank GI numbers|
 
 # How it works (external functions **bolded**)(OUT OF DATE)
 1. Parameters are read and checked against required parameters for chosen mode, defaults applied, ranges expanded to find all unique combinations of parameters
