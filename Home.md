@@ -37,11 +37,11 @@ This documentation assumes a working knowledge of the linux command line, and so
 
 The four NAP scripts can be found in the directory /dd/vls/ (Volger Lab Scripts) on all three of the NHM servers. This is a repository of the scripts I have written for the lab. Currently only I have write permissions in this folder but if you have a script you want to add let me know. The default way of accessing a custom script like this would be to type on the commandline:
 
-`$ perl /dd/vls/NAPdemux <opts> <files>...`
+`$ perl /dd/vls/NAPtime/NAPdemux <opts> <files>...`
 
 However, if you want to save some time and typing, the three NAP* scripts have been set to executable. You can add the /dd/vls/ directory to your linux PATH, which is a list of directories that linux searches for the program you give on the command line. To do this, carry out the following two commands
 
-`$ cd /dd/vls/`
+`$ cd /dd/vls/NAPtime/`
 
 `$ ./AddWDtoPATH`
 
