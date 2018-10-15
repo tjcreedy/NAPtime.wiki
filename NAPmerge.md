@@ -65,7 +65,7 @@ Default mode
 
 `$ NAPmerge -o <dir> -forwardprimerl <n> -reverseprimerl <n> -pearquality <n> -eemax <n> [-itsx <path/to/HMMs> -taxon_itsx <str> -region_itsx <str>] [-v] [-t <n>] <inputfqs>`
 
-`$ NAPmerge -o <dir> -fprimersequence <ATCG> -rprimersequence <AATCG> [-stricttrim] -pearquality <n> -eemax <n> [-itsx <path/to/HMMs> -taxon_itsx <str> -region_itsx <str>] [-v] [-t <n>] <inputfqs>`
+`$ NAPmerge -o <dir> -Fprimersequence <ATCG> -Rprimersequence <AATCG> [-stricttrim] -pearquality <n> -eemax <n> [-itsx <path/to/HMMs> -taxon_itsx <str> -region_itsx <str>] [-v] [-t <n>] <inputfqs>`
 
 `$ NAPmerge -o <dir> -primersfile </path/file> [-stricttrim] -pearquality <n> -eemax <n> [-itsx <path/to/HMMs> -taxon_itsx <str> -region_itsx <str>] [-v] [-t <n>] <inputfqs>`
     
@@ -77,8 +77,8 @@ Evaluation mode
 |---|---|---|
 |`--forwardprimerl`|Required*|The number of bases to trim from the forward reads|
 |`--reverseprimerl`|Required*|The number of bases to trim from the reverse reads|
-|`--fprimersequence`|Required*|The sequence of the forward primer|
-|`--rprimersequence`|Required*|The sequence of the revere primer|
+|`--Fprimersequence`|Required*|The sequence of the forward primer|
+|`--Rprimersequence`|Required*|The sequence of the revere primer|
 |`--primersfile`|Required*|Path to a file with the forward primer on the first line and the reverse primer on the second|
 |`--stricttrim`|Switch|If trimming primers based on sequences, whether or not to discard read pairs to which the primers do not match|
 |`--output`|Required|The path to a directory in which place output files. Directories will be created if they do not exist.|
