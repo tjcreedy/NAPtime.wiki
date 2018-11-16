@@ -17,7 +17,7 @@ This script wraps the basic paired-end amplicon processing programs to efficient
 Currently, the programs it wraps are as follows:
 * cutadapt, for primer trimming and removal of 0-length sequences
 * PEAR, for read merging
-* usearch70 fastq_filter, for quality control
+* usearch110 fastq_filter, for quality control
 * ITSx (optional), for fungal read identification
 
 See below for the parameters that are required as inputs to pass to these methods.
@@ -40,7 +40,7 @@ The script has two modes of running. The default, `--mode run`, applies the para
     
 The alternative mode, `--mode eval`, iterates through all combinations of the parameter ranges supplied to the appropriate arguments. No fastas are output, but a log table with a line per iteration per file pair is written. Currently, the parameters that can be iterated over are:
 * pearquality for PEAR
-* eemax for USEARCH70 fastq_filter
+* eemax for USEARCH110 fastq_filter
 
 Parameter ranges are specified in the form `<start>-<end>,<step>`, e.g. `0-6,2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24,8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
 
@@ -109,7 +109,7 @@ The option `--stricttrim` is only relevant to options 2 and 3.
     2. Each unique combination of parameters is iterated through
        1. Read pairs are merged by sending a command to PEAR with the current iteration’s parameter
        2. The standard output from PEAR is parsed and statistics recorded
-       3. Merged outputs are filtered using USEARCH fastq_filter with the current iteration’s parameter
+       3. Merged outputs are filtered using USEARCH110 fastq_filter with the current iteration’s parameter
        4. The standard output from fastq_filter is parsed and statistics recorded.
    3. If fungal filtering is requested, the filtered output is run in ITSx.
    4. If mode is run, headers of files are renamed with the file name and saved to the output folder
