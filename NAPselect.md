@@ -78,8 +78,8 @@ Barcode selection, parameter exploration
 |`--nest`|Switch|If nesting is used, sequences will be included in a group if they are identical subsets of other group members. If nesting is not used, sequences must be exactly identical over their entire length to be included in the same group.|
 |`--minsize`|Default `2`, can be range|The minimum group size (number of sequences) for a group to be kept for further processing|
 |`--bootstraps`|Default `10000`, can be range|The number of times to carry out random reshuffling of sequences into groups to find the probability of the largest group size occurring by chance|
-|`--pvalue`|Default `0`, can be range|The maximum bootstrap p-value at which to accept a group as the barcode|
-|`--threshold_pvalue`|`Default `0.5`, can be range|The bootstrap p-value at which the entire sample should be discarded|
+|`--pvalue`|Default `0`, can be range|The maximum bootstrap p-value at which to accept a group as the barcode. Increase this value to be more lenient. It should not be greater than `--threshold_pvalue`, and should probably be less than 0.15|
+|`--threshold_pvalue`|`Default 0.5`, can be range|The bootstrap p-value at which the entire sample should be discarded|
 |`--blasttarget`|Required|A NCBI taxon name (capitalised as appropriate) to search for in the lineage of BLAST hits, see description.|
 |`--blasthits`|Default `100`, can be range|The number of BLAST hits to check for the BLAST target.|
 |`--blastthreshold`|Default `0.2`, can be range|The proportion of BLAST hits that must be the selected taxon for the group to be selected as the barcode.|
