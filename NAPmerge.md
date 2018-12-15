@@ -6,9 +6,9 @@
 
 [Usage](#how-to-use-napmerge)
 
-[How it works](#how-it-works-external-functions-bolded)
+[The log file](#the-log-file)
 
-Output details (to do)
+[How it works](#how-it-works-external-functions-bolded)
 
 # Introduction
 
