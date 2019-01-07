@@ -66,7 +66,7 @@ If you wish to specify the name given to untagged reads in a certain well (for e
 
 ### Conversion table (sometimes required) 
 
-If your files come back without well numbers in the file names, you would need a conversion table. For example, if your files look like this:
+If your files come back without well numbers in the file names, you will *also* need a conversion table. For example, if your files look like this:
 
 `PRO1569_S34_L002_R1.fastq`
 
