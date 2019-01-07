@@ -22,6 +22,8 @@ The script can optionally perform further processing on reads after demultiplexi
 
 # Demultiplexing and conversion tables
 
+### Demultiplexing table (always required)
+
 The dumultiplexing table(s) must contain at least three columns: the sample names that will be used for output files, and the corresponding forward and reverse barcode sequences. If the sample name does not contain a well identifier, then a further column should specify this. The script assumes that the first column contains sample names, the second column the forward tag sequence and the third column the reverse tag sequence. Alternative layouts can be specified. Multiple tables (e.g. from different projects) can be read in, these will be read independently but the formatting must be consistent.
 
 For example, you may have sequenced two amplicon libraries, each of which contained two different samples multiplexed together. Your demux table might look like this:
@@ -60,6 +62,10 @@ Alternatively, the well could be completely separate, as in the following exampl
 
 Here, you would use `--columns 1,3,4,2` to show that the wells were separate and they are in column 2. 
 
+If you wish to specify the name given to untagged reads in a certain well (for example if sequences without tags were included in demultiplexing) this can easily be done by including the sample in the demux table but leaving the tag columns for that sample blank.
+
+### Conversion table (sometimes required) 
+
 If your files come back without well numbers in the file names, you would need a conversion table. For example, if your files look like this:
 
 `PRO1569_S34_L002_R1.fastq`
@@ -77,7 +83,6 @@ And your sequencing facility have let you know that S34 was well A1 and S35 A2, 
 `PRO1569_S35_L002        A2`
 
 Note that you only need one line per file pair.
-If you wish to specify the name given to untagged reads in a certain well (for example if sequences without tags were included in demultiplexing) this can easily be done by including the sample in the demux table but leaving the tag columns for that sample blank.
 
 # How to use NAPdemux
 `$ NAPdemux --table <table> [--columns 1,2,4] --output <dir> [--wipe] [--pairs <option>] [-e <n>] [--table <table2>] [--convert <ctable> ] <for_a1.fq> <rev_a1.fq> <for_a2.fq> <rev_a2.fq>`
