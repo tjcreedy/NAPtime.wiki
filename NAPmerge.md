@@ -88,7 +88,7 @@ With parameter iteration:
 |`-rprimersequence`|Required*|The sequence of the revere primer|
 |`-primersfile`|Required*|Path to a file with the forward primer on the first line and the reverse primer on the second|
 |`-stricttrim`|Switch|If trimming primers based on sequences, whether or not to discard read pairs to which the primers do not match|
-|`-output`|Required|The path to a directory in which place output files. Directories will be created if they do not exist.|
+|`-outpath`|Required|The path to a directory in which place output files. Directories will be created if they do not exist.|
 |`-pairquality`|Required, can be range|A value or range to pass to PEAR as the -q option|
 |`-eemax`|Required, can be range|A value or range to pass to USEARCH70 fastq_filter as the fastq_maxee option|
 |`-noconvert`|Switch|Whether to stop output after read merging or continue on to filtering|
