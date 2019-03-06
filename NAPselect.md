@@ -22,22 +22,22 @@ Parameters accepted are listed in the table below the usage section.
 Parameter ranges are specified in the form `<start>-<end>,<step>`, e.g. `0-6,2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24,8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
 Where a parameter is not numeric, the range can be specified as a comma-separated list.
 
-Before selection, NAPselect dereplicates sequences and filters out any unique sequences that fall below a copy number specified by the -minsize parameter (default 2). It can then optionally filter unique sequences by length, provided the user specifies one of the following:
-1. Minimum length (-minlength) and/or Maximum length (-maxlength)
-2. Percentage variation (-pc_var) or base pair variation (-base_var) or number of codons variation (-codon_var) around a specified length (-seqlength)
-The user may further filter out any sequences that do not vary by complete codon lengths (3 bases) from the specified length using the flag -var_by_codon
+Before selection, NAPselect dereplicates sequences and filters out any unique sequences that fall below a copy number specified by the `-minsize` parameter (default `2`). It can then optionally filter unique sequences by length, provided the user specifies one of the following:
+1. Minimum length (`-minlength`) and/or Maximum length (`-maxlength`)
+2. Percentage variation (`-pc_var`) or base pair variation (`-base_var`) or number of codons variation (`-codon_var`) around a specified length (`-seqlength`)
+The user may further filter out any sequences that do not vary by complete codon lengths (3 bases) from the specified length using the flag `-var_by_codon`
 
-For example, for -seqlength 418
+For example, for `-seqlength` 418
 |Specification|Allowed lengths|
 |---|---|
 |(none)|(any length)|
-|-minlength 417| (any length equal to or greater than 417bp) |
-|-maxlength 420| (any length equal to or less than 420) |
-|-minlength 416 -maxlength 420| 416 - 420bp inclusive|
-|-pc_var 1| 416bp - 422bp inclusive |
-|-base_var 5| 413bp - 423bp inclusive |
-|-codon_var 2| 412bp - 424bp inclusive |
-|-pc_var 2 -var_by_codon| 412bp, 414bp, 418bp, 421bp, 424bp |
+|`-minlength 417`|(any length equal to or greater than 417bp)|
+|`-maxlength 420`|(any length equal to or less than 420)|
+|`-minlength 416 -maxlength 420`| 416 - 420bp inclusive|
+|`-pc_var 1`| 416bp - 422bp inclusive |
+|`-base_var 5`| 413bp - 423bp inclusive |
+|`-codon_var 2`| 412bp - 424bp inclusive |
+|`-pc_var 2 -var_by_codon`| 412bp, 414bp, 418bp, 421bp, 424bp |
 
 # Selection algorithm
 
@@ -56,7 +56,7 @@ To provide a straightforward cut-off to discard poor samples, a maximum threshol
 There are two options for BLASTing the putative barcode sequence. This option cannot be iterated over, a single run of NAPselect can either BLAST sequences against the GenBank nt database to assess taxonomy, or filter based on hits in a BLAST against a custom database.
 
 ### Taxonomy check
-To specify that you wish to filter by putative taxonomy, you must specify a -blasttarget value. It is recommended you do not specify a -blastid value, this will be set to the default of 0.
+To specify that you wish to filter by putative taxonomy, you must specify a `-blasttarget` value. It is recommended you do not specify a `-blastid` value, this will be set to the default of 0.
 
 In this step, the sequence of the largest group is BLASTed against the genbank nt database, and the taxonomic information of the top hits is retrieved from NCBI. The lineage of each hit is then searched for a given taxon name, and the proportion of hits matching this taxon is computed as the blast score.
 
@@ -64,24 +64,24 @@ The default number of top hits processed is 100, which is probably the maximum t
 
 The threshold should also be varied depending on the target taxon and the sequence locus, as the number of matching hits may vary depending on the coverage of the genbank database. In the future I may attempt to weight the blast score by the scores or identities of the hits, but attempts so far have resulted in outcomes very similar to simply using the proportion of hits. The default threshold assumes that the target taxon given is the lowest shared taxon of all input samples. If a higher level is given, the threshold should be raised. The purpose of this filter is predominantly to remove co-amplified internal contamination, i.e. from bacterial, viral or fungal sources, rather than filter out any cross-contamination from closely related samples. As such, a high taxonomic grade (e.g. Insecta) may be more appropriate to use, rather than the shared order (e.g. Coleoptera). Some experimentation with this value is recommended.
 
-For this step, if not using the script on an NHM server, the user must give the path to a local copy of the GenBank nt database to the -blastpath option.
+For this step, if not using the script on an NHM server, the user must give the path to a local copy of the GenBank nt database to the `-blastpath` option.
 
 ### Database check
-Alternatively, putative sequences can be BLASTed against a custom blast database supplied by the user to the -blastpath option. In this case, this step is successful if the BLAST finds any hits in the database, and this can be controlled using the -blastid parameter, which will pass its value to the -perc_identity parameter in blast. The default value of -blastid in this case is 97.
+Alternatively, putative sequences can be BLASTed against a custom blast database supplied by the user to the `-blastpath` option. In this case, this step is successful if the BLAST finds any hits in the database, and this can be controlled using the `-blastid` parameter, which will pass its value to the `-perc_identity` parameter in blast. The default value of `-blastid` in this case is 97.
 
 # How to use NAPselect
 
 Basic use with taxonomy filtering
-NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> <file.fa>
+`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> <file.fa>`
 
 Basic use filtering by blast database
-NAPselect -outpath <directory> -blastpath <blastdb> -seqlength <n> <file.fa>
+`NAPselect -outpath <directory> -blastpath <blastdb> -seqlength <n> <file.fa>`
 
 Iterating over parameters
-NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -minlength <a>-<b>/<x> <file.fa>
+`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -minlength <a>-<b>/<x> <file.fa>`
 
 Running with verbosity, codon varying and multithreading
-NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -base_var <v> -var_by_codon -verbose -threads 10 <file.fa>
+`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -base_var <v> -var_by_codon -verbose -threads 10 <file.fa>`
 
 
 |Argument|Requirement|Description|
