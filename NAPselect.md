@@ -33,11 +33,11 @@ For example, for `-seqlength` 418
 |(none)|(any length)|
 |`-minlength 417`|(any length equal to or greater than 417bp)|
 |`-maxlength 420`|(any length equal to or less than 420)|
-|`-minlength 416 -maxlength 420`| 416 - 420bp inclusive|
-|`-pc_var 1`| 416bp - 422bp inclusive |
-|`-base_var 5`| 413bp - 423bp inclusive |
-|`-codon_var 2`| 412bp - 424bp inclusive |
-|`-pc_var 2 -var_by_codon`| 412bp, 414bp, 418bp, 421bp, 424bp |
+|`-minlength 416 -maxlength 420`|416 - 420bp inclusive|
+|`-pc_var 1`|416bp - 422bp inclusive|
+|`-base_var 5`|413bp - 423bp inclusive|
+|`-codon_var 2`|412bp - 424bp inclusive|
+|`-pc_var 2 -var_by_codon`|412bp, 414bp, 418bp, 421bp, 424bp|
 
 # Selection algorithm
 
