@@ -19,7 +19,7 @@ The main function the script undertakes is to select putative specimen sequences
 
 Parameters accepted are listed in the table below the usage section.
 
-Parameter ranges are specified in the form `<start>-<end>,<step>`, e.g. `0-6,2`, which would result in the range `0,2,4,6`. Note that where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24,8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
+Parameter ranges are specified in the form `<start>-<end>/<step>`, e.g. `0-6/2`, which would result in the range `0,2,4,6`, or simply as a comma-separated list, e.g. `0,4,9`. Note that in the former case, where the step is not a factor of the range between the end value and the start value, the end value will not be included, instead the range will end at the highest step that is less than the end value. For example, `6-24/8` will evaluate to `6,14,22`. No checking is performed to ensure that all of the values given are meaningful for the function to which they are supplied, and strange results may arise.
 Where a parameter is not numeric, the range can be specified as a comma-separated list.
 
 Before selection, NAPselect dereplicates sequences and filters out any unique sequences that fall below a copy number specified by the `-minsize` parameter (default `2`). It can then optionally filter unique sequences by length, provided the user specifies one of the following:
@@ -28,6 +28,7 @@ Before selection, NAPselect dereplicates sequences and filters out any unique se
 The user may further filter out any sequences that do not vary by complete codon lengths (3 bases) from the specified length using the flag `-var_by_codon`
 
 For example, for `-seqlength` 418
+
 |Specification|Allowed lengths|
 |---|---|
 |(none)|(any length)|
@@ -72,15 +73,19 @@ Alternatively, putative sequences can be BLASTed against a custom blast database
 # How to use NAPselect
 
 Basic use with taxonomy filtering
+
 `NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> <file.fa>`
 
 Basic use filtering by blast database
+
 `NAPselect -outpath <directory> -blastpath <blastdb> -seqlength <n> <file.fa>`
 
 Iterating over parameters
+
 `NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -minlength <a>-<b>/<x> <file.fa>`
 
 Running with verbosity, codon varying and multithreading
+
 `NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -base_var <v> -var_by_codon -verbose -threads 10 <file.fa>`
 
 
