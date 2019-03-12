@@ -51,11 +51,11 @@ As part of primer trimming, any read pairs where one or both reads have a length
 |`-help`|Switch|Prints the help and exits|
 
 *Note: for trimming, one of the following is required:
-1. `--forwardprimerl` and `--reverseprimerl`
-2. `--Fprimersequence` and `--Rprimersequence`
-3. `--Primersfile`
+1. `-forwardprimerl` and `-reverseprimerl`
+2. `-fprimersequence` and `-rprimersequence`
+3. `-primersfile`
 
-The option `--stricttrim` is only relevant to options 2 and 3.
+The option `-stricttrim` is only relevant to options 2 and 3.
 
 # The log file
 
