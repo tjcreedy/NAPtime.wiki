@@ -30,7 +30,7 @@ As part of primer trimming, any read pairs where one or both reads have a length
 
 # How to use NAPtrim
 
-`$ NAPtrim -in <file_R1.fq> <file_R2.fq> [<file2_R1.fq> <file2_R2.fq>] -out <trim/> -forwardprimerl 8 -rprimerlength 10 [-threads <n> -verbose]`
+`$ NAPtrim -in <file_R1.fq> <file_R2.fq> [<file2_R1.fq> <file2_R2.fq>] -out <trim/> -forwardprimerl 8 -reverseprimerl 10 [-threads <n> -verbose]`
 
 `$ NAPtrim -in <file_R1.fq> <file_R2.fq> [<file2_R1.fq> <file2_R2.fq>] -out <trim/> -fprimersequence <ATCG> -rprimersequence <CTGA> [-stricttrim] [-threads <n> -verbose]`
 
