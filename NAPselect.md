@@ -40,6 +40,8 @@ For example, for `-seqlength` 418
 |`-codon_var 2`|412bp - 424bp inclusive|
 |`-pc_var 2 -var_by_codon`|412bp, 414bp, 418bp, 421bp, 424bp|
 
+You do not have to select any of these, but remember that if you don't, by **default NAPselect will not do any length filtering**.
+
 # Selection algorithm
 
 The barcode selection function works under the assumption that the most frequent sequence (i.e largest group) is likely to be the barcode, but computes two statistics to validate this assumption: a bootstrap p-value and a BLAST score. Below is a flow diagram of the selection filtering process.
