@@ -35,7 +35,7 @@ For example, for `-seqlength` 418
 |`-minlength 417`|(any length equal to or greater than 417bp)|
 |`-maxlength 420`|(any length equal to or less than 420)|
 |`-minlength 416 -maxlength 420`|416 - 420bp inclusive|
-|`-pc_var 1`|416bp - 422bp inclusive|
+|`-pc_var 1`|414bp - 422bp inclusive|
 |`-base_var 5`|413bp - 423bp inclusive|
 |`-codon_var 2`|412bp - 424bp inclusive|
 |`-pc_var 2 -var_by_codon`|412bp, 414bp, 418bp, 421bp, 424bp|
@@ -76,19 +76,19 @@ Alternatively, putative sequences can be BLASTed against a custom blast database
 
 Basic use with taxonomy filtering
 
-`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> <file.fa>`
+`NAPselect -output <directory> -blasttarget <Taxon> -seqlength <n> <file.fa>`
 
 Basic use filtering by blast database
 
-`NAPselect -outpath <directory> -blastpath <blastdb> -seqlength <n> <file.fa>`
+`NAPselect -output <directory> -blastpath <blastdb> -seqlength <n> <file.fa>`
 
 Iterating over parameters
 
-`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -minlength <a>-<b>/<x> <file.fa>`
+`NAPselect -output <directory> -blasttarget <Taxon> -seqlength <n> -minlength <a>-<b>/<x> <file.fa>`
 
 Running with verbosity, codon varying and multithreading
 
-`NAPselect -outpath <directory> -blasttarget <Taxon> -seqlength <n> -base_var <v> -var_by_codon -verbose -threads 10 <file.fa>`
+`NAPselect -output <directory> -blasttarget <Taxon> -seqlength <n> -base_var <v> -var_by_codon -verbose -threads 10 <file.fa>`
 
 
 |Argument|Requirement|Description|
