@@ -94,7 +94,7 @@ Running with verbosity, codon varying and multithreading
 |Argument|Requirement|Description|
 |---|---|---|
 |`-output`|Required|The path to a directory in which to place output files. Directories will be created if they do not exist.|
-|`-threads`|Optional, default `1`|The number of CPU threads to run on. For mode stat, this will only be applied to running blast, for the other two modes, each iteration or file will be run on a separate thread as available|
+|`-threads`|Optional, default `1`|The number of CPU threads to run on.|
 |`-verbose`|Switch|Prints progress reports to the terminal|
 |`-help`|Switch|Prints help and exits|
 |`-seqlength`|Required|Expected length of sequences|
