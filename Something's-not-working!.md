@@ -7,7 +7,8 @@ These scripts are still in development and problems are not at all unlikely. You
 
 It is important to note that the scripts still aren't perfect and I do not guarantee that they don't make a mistake. It is your responsibility to independently check that the data you get matches up with your expectations.
 
-You are free to get in touch if something seems not to be working and we can figure it out, but I'll be grateful if you've gone through at least some of the troubleshooting steps below. If you contact me, I will expect the following information:
+You are free to get in touch if something seems not to be working and we can figure it out, but I'll be grateful if you've gone through at least some of the troubleshooting steps below. The best way to let me know that there's an issue is fill in [this form](https://forms.gle/wHFPgWQNohK8nXsw8). 
+If you contact me, I will expect the following information:
 
 * The exact command you ran
 * The location/data you ran it on and/or an example of the data you're running it on
