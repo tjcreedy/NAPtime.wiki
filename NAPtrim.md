@@ -14,7 +14,7 @@
 
 This script wraps the excellent [cutadapt](https://cutadapt.readthedocs.io/en/stable/index.html) to trim primers from a pair or set of paired files. 
 
-See below for the parameters that are required as inputs to pass to these methods.
+See below for the parameters that are required as inputs to pass to this tool.
 
 The primary input to the script is a set of pairs of fastq files. The files can be given in any order at the end of the command, and the script will automatically detect pairs based on file names. The names must contain _R1 or _R2 for forward and reverse reads, and note that anything after this will be lost, so it is suggested this part of the name is last before the file extension (standard for Illumina files).
 
