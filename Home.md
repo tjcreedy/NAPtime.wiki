@@ -54,39 +54,3 @@ This runs a simple bash script that adds the directory you are currently in to y
 `$ NAPdemux`
 
 If this gives you an error about not having any files, then it’s worked and you’re successfully calling the script. If it gives you a “command not found” error, try restarting your session
-
-# Pipelines
-
-Each of the four scripts is for a specific purpose. If you're unsure which scripts to use, or in which order, follow these steps:
-1. Do you have amplicon reads in a set of fastq or fasta files?
-   * **Yes** Go to 2.
-   * **No** These scripts probably aren't for you.
-   * **Not sure** Amplicon reads come from barcoding or metabarcoding. Fasta files usually have file endings .fa, .fas or .fasta, and fastq files .fq, fastq.
-2. Are your sequence files direct from the sequencing facility?
-   * **Yes** Go to 4.
-   * **No** Go to 3.
-   * **Not sure** Ask whoever gave you the files and come back.
-3. Have the files been demultiplexed by someone else?
-   * **Yes** Go to 6. 
-   * **No** Go to 4.
-   * **Not sure** Ask whoever gave you the files and come back.
-4. Were the samples amplified using indexed primers, and/or was anyone else also sequencing amplicons on the run?
-   * **Yes** Go to 5.
-   * **No** Go to 6.
-   * **Not sure** Ask whoever gave you the files/primers and come back.
-5. Do the sequence files have well numbers in the file names?
-   * **Yes** You need to use [[NAPdemux]], then go to 6.
-   * **No** You need to use [[NAPdemux]] with a conversion table, then go to 6.
-   * **Not sure** Wells start with a letter A-H and are followed by a number 1-12 or 01-12, e.g. A4, B07, H11
-6. Your sequencing reads should now definitely only contain your data. Have the reads already been merged and quality filtered?
-   * **Yes** Go to 7.
-   * **No** You should trim primers, merge read pairs, and filter using [[NAPmerge]], then go to 7.
-   * **Not sure** Unmerged files are two fastq files with R1 and R2 in the names, otherwise generally the names are the same. Merged files are a single fastq or fasta file. Quality filtering converts a fastq to a fasta, discarding or trimming low quality sequences. Just having a fasta doesn't mean it's been quality filtered.
-7. Did your original samples contain one individual for which you need to recover a single ('barcode') sequence?
-   * **Yes** You need to use [[NAPselect]] if you haven't already, then go to 8.
-   * **No** Go to 8.
-   * **Not sure** You should probably know what your project aims are. Go do some reading and come back.
-8. Did your original samples contain mixtures of multiple individuals, for which you want to recover OTUs? OR do you want to recover secondary OTUs from single individuals?
-   * **Yes** You need to use [[NAPcluster]].
-   * **No** These scripts may not do what you need. If you're certain what your aims are, feel free to get in touch to see if I can help
-   * **Not sure** You should probably know what your project aims are. Go do some reading and come back.
