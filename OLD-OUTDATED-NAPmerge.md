@@ -1,3 +1,10 @@
+# THIS PAGE IS OUT OF DATE AND KEPT FOR REFERENCE ONLY.
+Please instead see
+* [NAPtrim|NAPtrim]
+* [NAPmerge|NAPmerge]
+* [NAPconvert|NAPconvert]
+
+
 ### Skip to:
 
 [Introduction](#introduction)
