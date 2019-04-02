@@ -4,7 +4,7 @@ Please instead see
 * [[NAPmerge|NAPmerge]]
 * [[NAPconvert|NAPconvert]]
 
-
+# ALL OF THE BELOW DOES NOT APPLY TO THE CURRENT VERSION OF NAPMERGE
 ### Skip to:
 
 [Introduction](#introduction)
