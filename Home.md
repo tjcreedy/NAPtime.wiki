@@ -3,7 +3,11 @@ This wiki provides the documentation for the NAPtime set of perl scripts. You mi
 
 [[NAPdemux|NAPdemux]]
 
+[[NAPtrim|NAPtrim]]
+
 [[NAPmerge|NAPmerge]]
+
+[[NAPconvert|NAPconvert]]
 
 [[NAPselect|NAPselect]]
 
